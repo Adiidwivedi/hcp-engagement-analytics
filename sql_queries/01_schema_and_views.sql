@@ -1,6 +1,6 @@
 -- Create Doctors Master Dimension Table
 CREATE TABLE IF NOT EXISTS doctors (
-    doctor_id INTEGER PRIMARY KEY,
+    doctor_id TEXT PRIMARY KEY,
     doctor_name TEXT NOT NULL,
     specialty TEXT NOT NULL,
     region TEXT NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS doctors (
 
 -- Create Sales Representatives Dimension Table
 CREATE TABLE IF NOT EXISTS reps (
-    rep_id INTEGER PRIMARY KEY,
+    rep_id TEXT PRIMARY KEY,
     rep_name TEXT NOT NULL,
     region TEXT NOT NULL,
     experience_years INTEGER NOT NULL
@@ -19,8 +19,8 @@ CREATE TABLE IF NOT EXISTS reps (
 -- Create Sales Visits Fact Table
 CREATE TABLE IF NOT EXISTS visits (
     visit_id INTEGER PRIMARY KEY AUTOINCREMENT,
-    doctor_id INTEGER,
-    rep_id INTEGER,
+    doctor_id TEXT,
+    rep_id TEXT,
     visit_date TEXT NOT NULL,
     prescriptions_before INTEGER NOT NULL,
     prescriptions_after INTEGER NOT NULL,
