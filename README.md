@@ -37,10 +37,13 @@ Real HCP-level prescription behavior data is heavily protected under global heal
 ## 📂 Repository Blueprint
 ```text
 hcp-engagement-analytics/
-├── data/                    # Ingested entities: doctors.csv, reps.csv, visits.csv
+├── data/                          # doctors.csv, reps.csv, visits.csv
 ├── sql_queries/
-│   ├── 01_schema_and_views.sql  # Database DDL structure, constraints, and optimization views
-│   └── 02_kpi_analysis.sql      # Production window execution (LAG, DENSE_RANK, Tiering)
-├── setup_pharma.py          # Central automated ingestion & pipeline initialization script
-├── pharma_analytics.pbix    # Production Power BI Dashboard analytical file
-└── README.md                # System documentation
+│   ├── 01_schema_and_views.sql    # Tables and analytical view
+│   ├── 02_kpi_analysis.sql        # LAG trends and DENSE_RANK rep ranking
+│   └── 03_clinician_tiering.sql   # High / Medium / Low tiers and visit comparison
+├── analysis.py                    # Declining-trend flags and rep scores
+├── setup_pharma.py                # Synthetic data generator
+├── pharma_analytics.pbix          # Power BI dashboard
+└── README.md
+```
