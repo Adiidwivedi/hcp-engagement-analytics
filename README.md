@@ -41,9 +41,25 @@ hcp-engagement-analytics/
 ├── sql_queries/
 │   ├── 01_schema_and_views.sql    # Tables and analytical view
 │   ├── 02_kpi_analysis.sql        # LAG trends and DENSE_RANK rep ranking
-│   └── 03_clinician_tiering.sql   # High / Medium / Low tiers and visit comparison
+│   ├── 03_clinician_tiering.sql   # High / Medium / Low tiers and visit comparison
+│   └── 04_clinician_ranking.sql   # DENSE_RANK of clinicians by potential
 ├── analysis.py                    # Declining-trend flags and rep scores
+├── build_db.py                    # Builds the database from the CSVs
+├── pharma_data.db                 # SQLite database
 ├── setup_pharma.py                # Synthetic data generator
 ├── pharma_analytics.pbix          # Power BI dashboard
 └── README.md
 ```
+
+## Schema
+| Table | Columns |
+|---|---|
+| `doctors` | doctor_id (PK), doctor_name, specialty, region, hospital_type, baseline_prescriptions |
+| `reps` | rep_id (PK), rep_name, region, experience_years |
+| `visits` | visit_id (PK), doctor_id (FK), rep_id (FK), visit_date, prescriptions_before, prescriptions_after |
+
+## How to Reproduce
+1. `pip install pandas numpy`
+2. `python build_db.py`
+3. Run the files in `sql_queries/` (02 to 04) against `pharma_data.db`.
+4. `python analysis.py`
