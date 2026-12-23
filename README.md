@@ -29,16 +29,10 @@ Real HCP-level prescription behavior data is heavily protected under global heal
 3. **Advanced Window Querying:** Longitudinal drift is derived via SQL `LAG` arrays to trace chronological drop alerts per account, while `DENSE_RANK` partitions absolute rep performance across regional bounds.
 4. **BI Cross-Filtering Mapping:** Establish a low-latency relational data model (Star Schema) in Power BI Desktop to translate analytical data arrays into responsive executive cockpits.
 
-## 🚀 Key Data-Driven Insights
-* **Territory Coverage Discrepancy:** High-Potential clinicians (2.6% of the overall registry) average only **4.8 interactions annually**, contrasted against an over-indexed **7.7 to 8.2 average visits** targeting Low/Medium potential segments—exposing a massive strategic misallocation of commercial resources.
-* **Performance Variance & Technique Gap:** The top-ranked field representative secures an exceptional **4.85 average prescription lift per visit**, highlighting a substantial execution spread over bottom-quartile performers that indicates clear training deficits.
-* **Geographic Market Dynamics:** The South and Central operational zones lead aggregate velocity with strong regional metrics (2.58 and 2.56 average lift), while the West territory drops sharply to 1.79, signaling a need for instant localized pricing or positioning re-evaluation.
-* **Proactive Risk Intervention:** Isolated **19 high-risk clinicians** exhibiting net-negative sequential prescription deltas, providing field managers with an immediate target list for churn prevention outreach.
-
-## 💡 Business Recommendations
-* **Commercial Realignment:** Shift field representative visit targets immediately toward the High-Potential clinician cohort to convert untapped high-margin value.
-* **Field Force Standardization:** Code and institutionalize the engagement framework used by the top-quartile reps into centralized playbooks, scaling peak execution across lower-ranked reps through structured field coaching.
-* **Targeted Churn Preemption:** Deploy priority outreach schedules focusing on the 19 identified at-risk clinicians to rebuild disengaging accounts before complete conversion loss occurs.
+## Key Results (synthetic data)
+* **Visit allocation:** clinicians were split into three equal tiers by baseline prescriptions. Average visits per year: High 7.55, Medium 7.93, Low 7.95. There is no meaningful gap, which is expected because the generator assigns visits at random.
+* **Trends and rep scores:** `python analysis.py` writes declining clinicians and per-rep scores to `outputs/`.
+* **Limitation:** rep lift depends on experience by construction, so these results demonstrate the method and are not business findings.
 
 ## 📂 Repository Blueprint
 ```text
